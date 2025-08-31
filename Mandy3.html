@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Mandy</title>
+  <style>
+    /* Estilo da página */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to top, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+    }
+
+    /* Texto central */
+    .love-text {
+      position: absolute;
+      z-index: 10;
+      text-align: center;
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 20px #ff6b6b, 0 0 40px #ff6b6b;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Corações e flores animados */
+    .heart, .flower {
+      position: absolute;
+      font-size: 2rem;
+      animation: fall linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .heart { color: #ff0000; }
+    .flower { color: #ff69b4; }
+
+    @keyframes fall {
+      0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="love-text">Eu te amo, Mandy! ❤️🌸</div>
+
+  <script>
+    const numElements = 30; // Número de corações e flores
+    const body = document.body;
+
+    for (let i = 0; i < numElements; i++) {
+      const el = document.createElement('div');
+      const isHeart = Math.random() > 0.5;
+      el.classList.add(isHeart ? 'heart' : 'flower');
+      el.textContent = isHeart ? '❤️' : '🌸';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = 4 + Math.random() * 4 + 's';
+      el.style.fontSize = 20 + Math.random() * 40 + 'px';
+      body.appendChild(el);
+    }
+  </script>
+</body>
+</html>
